@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elegant Weather • OpenWeather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+                <div>
+                    <h2 style="margin:0">Elegant Weather</h2>
+                    <div class="small">Type a city name — shows the full OpenWeather response with a beautiful UI</div>
+                </div>
+                <div style="text-align:right" class="small muted">Powered by OpenWeather</div>
+            </div>
+
+            <div style="margin-top:14px" class="searchBox">
+                <input id="cityInput" type="text" placeholder="e.g. Yerevan, London, Tokyo" value="Yerevan" />
+                <button id="searchBtn" class="btn">Search</button>
+            </div>
+
+            <div class="meta">
+                <div class="chip">Units: <select id="unitsSelect"
+                        style="margin-left:8px;background:transparent;border:0;color:inherit;outline:none;font-weight:700">
+                        <option value="metric">Metric (°C)</option>
+                        <option value="imperial">Imperial (°F)</option>
+                        <option value="standard">Kelvin</option>
+                    </select></div>
+                <div class="chip">Lang: <select id="langSelect"
+                        style="margin-left:8px;background:transparent;border:0;color:inherit;outline:none;font-weight:700">
+                        <option value="en">EN</option>
+                        <option value="ru">RU</option>
+                        <option value="hy">HY</option>
+                    </select></div>
+            </div>
+
+            <div class="stats" style="margin-top:14px">
+                <div class="stat">
+                    <h3 id="cityName">Yerevan</h3>
+                    <p id="country" class="muted">Armenia</p>
+                </div>
+                <div class="stat">
+                    <h3 id="localTime">--:--</h3>
+                    <p class="muted">Local time (from timezone offset)</p>
+                </div>
+            </div>
+
+            <div class="controlsRow">
+                <button id="copyJson" class="ghost">Copy JSON</button>
+                <button id="downloadJson" class="ghost">Download JSON</button>
+                <button id="clearBtn" class="ghost">Clear</button>
+            </div>
+
+            <div class="small muted" style="margin-top:12px">Tip: The app fetches the same object your example URL
+                returns. Replace the API key in the code if you prefer your own key.</div>
+
+            <div class="footer" style="margin-top:12px">
+                <div>Last update: <span id="lastUpdate">never</span></div>
+                <div id="status" class="muted">idle</div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="panel weatherCard pulse">
+                <div class="weatherIcon" id="weatherIcon">
+                    <!-- icon injected -->
+                </div>
+                <div style="flex:1" class="weatherDetails">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <h1 id="headline">--</h1>
+                            <p id="desc" class="muted">--</p>
+                        </div>
+                        <div style="text-align:right">
+                            <div class="bigTemp" id="temp">--</div>
+                            <div class="muted" id="feels">feels like --</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px" class="rowGrid">
+                        <div class="card">
+                            <div class="muted">Humidity</div>
+                            <div id="humidity">-- %</div>
+                        </div>
+                        <div class="card">
+                            <div class="muted">Wind</div>
+                            <div id="wind">-- m/s</div>
+                        </div>
+                        <div class="card">
+                            <div class="muted">Pressure</div>
+                            <div id="pressure">-- hPa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-top:0">Full data (interactive)</h3>
+                <div style="display:flex;gap:12px;margin-bottom:12px;align-items:center">
+                    <div class="small muted">Raw JSON (click keys to expand)</div>
+                    <div style="flex:1"></div>
+                </div>
+                <pre id="json" class="jsonViewer">{}</pre>
+            </div>
+
+            <div class="panel" style="display:flex;gap:12px;flex-wrap:wrap">
+                <div style="flex:1;min-width:220px">
+                    <h4 style="margin:0 0 8px 0">Coordinates & Location</h4>
+                    <div class="card">
+                        <div class="muted">Coord</div>
+                        <div id="coord">--</div>
+                    </div>
+                    <div style="height:8px"></div>
+                    <div class="card">
+                        <div class="muted">Visibility</div>
+                        <div id="visibility">--</div>
+                    </div>
+                </div>
+
+                <div style="flex:1;min-width:220px">
+                    <h4 style="margin:0 0 8px 0">Sun & System</h4>
+                    <div class="card">
+                        <div class="muted">Sunrise</div>
+                        <div id="sunrise">--</div>
+                    </div>
+                    <div style="height:8px"></div>
+                    <div class="card">
+                        <div class="muted">Sunset</div>
+                        <div id="sunset">--</div>
+                    </div>
+                </div>
+
+                <div style="flex:1;min-width:220px">
+                    <h4 style="margin:0 0 8px 0">Extras</h4>
+                    <div class="card">
+                        <div class="muted">Timezone (offset)</div>
+                        <div id="tz">--</div>
+                    </div>
+                    <div style="height:8px"></div>
+                    <div class="card">
+                        <div class="muted">Clouds</div>
+                        <div id="clouds">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,2 @@
+https://api.openweathermap.org/data/2.5/weather?q=yerevan&appid=23f31bc49f04fc27f0b66b2100386458
+
